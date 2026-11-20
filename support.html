@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-title-en="Support — TRIFALL" data-title-he="תמיכה — TRIFALL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — TRIFALL · תמיכה — TRIFALL</title>
+  <meta name="description" content="Help and answers to common questions about TRIFALL. עזרה ותשובות לשאלות נפוצות על TRIFALL.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0a1f">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+  /* Language switch: #en/#he in the URL, else the saved choice, else the browser language. */
+  (function () {
+    var d = document.documentElement, KEY = "trifall-lang", cur;
+    function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function save(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+    function fromHash() { var h = location.hash.slice(1); return h === "en" || h === "he" ? h : null; }
+    function fromBrowser() {
+      var n = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      return n.indexOf("he") === 0 || n.indexOf("iw") === 0 ? "he" : "en";
+    }
+    function apply(l) {
+      cur = l;
+      d.setAttribute("data-lang", l); d.lang = l; d.dir = l === "he" ? "rtl" : "ltr";
+      var t = d.getAttribute("data-title-" + l); if (t) document.title = t;
+      var i, a = document.querySelectorAll("[data-set-lang]");
+      for (i = 0; i < a.length; i++) a[i].setAttribute("aria-current", a[i].getAttribute("data-set-lang") === l ? "true" : "false");
+      a = document.querySelectorAll("a[data-page]");
+      for (i = 0; i < a.length; i++) a[i].setAttribute("href", a[i].getAttribute("data-page") + "#" + l);
+      a = document.querySelectorAll("img[data-alt-" + l + "]");
+      for (i = 0; i < a.length; i++) a[i].setAttribute("alt", a[i].getAttribute("data-alt-" + l));
+    }
+    d.className += " js";
+    apply(fromHash() || saved() || fromBrowser());
+    document.addEventListener("DOMContentLoaded", function () {
+      apply(cur);
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest ? e.target.closest("[data-set-lang]") : null;
+        if (!el) return;
+        e.preventDefault();
+        var l = el.getAttribute("data-set-lang");
+        save(l); apply(l);
+        if (history.replaceState) history.replaceState(null, "", "#" + l);
+      });
+    });
+    window.addEventListener("hashchange", function () { var h = fromHash(); if (h) apply(h); });
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link dual" href="#main"><span data-l="en" lang="en">Skip to content</span><span data-l="he" lang="he" dir="rtl">דילוג לתוכן</span></a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-page="index.html"><img src="assets/icon-128.png" width="40" height="40" alt=""><span>TRIFALL</span><span class="visually-hidden dual"> — <span data-l="en" lang="en">Home</span><span data-l="he" lang="he" dir="rtl">דף הבית</span></span></a>
+    <nav class="lang-switch" aria-label="Language · שפה">
+      <a href="#en" hreflang="en" lang="en" data-set-lang="en">English</a>
+      <a href="#he" hreflang="he" lang="he" data-set-lang="he">עברית</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="doc lang-block" id="en" lang="en" dir="ltr" data-l="en">
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <h1>Trifall — Support</h1>
+      <p>Need help with Trifall? Write to us: <a href="mailto:jony5565@gmail.com" dir="ltr">jony5565@gmail.com</a></p>
+      <p>Please include your device model and a short description of what happened. We usually answer within a few days.</p>
+      <h2>Common questions</h2>
+      <div class="faq">
+      <h3>My progress is gone after reinstalling.</h3>
+      <p>Progress, coins and boosters are stored on your device only. Removing the game deletes them and they cannot be restored.</p>
+      <h3>I bought Temple Patron or the Starter pack and it is missing.</h3>
+      <p>Open Settings in the game and choose "Restore purchases". Make sure you are signed in to the store with the account that made the purchase.</p>
+      <h3>I paid but did not receive my purchase.</h3>
+      <p>Close the game completely and open it again while connected to the internet; a purchase that was approved is delivered at the next start. If it still does not arrive, write to us with the date of the purchase.</p>
+      <h3>No video is available.</h3>
+      <p>Rewarded videos depend on your connection and on availability in your region. Try again later. You can always continue with coins instead.</p>
+      <h3>How do I change my advertising choice?</h3>
+      <p>Settings → Privacy choices in the game.</p>
+      </div>
+    </article>
+    <div class="ornament lang-divider nojs-only" aria-hidden="true"><i></i></div>
+    <article class="doc lang-block" id="he" lang="he" dir="rtl" data-l="he">
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <h1>Trifall — תמיכה</h1>
+      <p>צריכים עזרה עם Trifall? כתבו לנו: <a href="mailto:jony5565@gmail.com" dir="ltr">jony5565@gmail.com</a></p>
+      <p>ציינו בבקשה את דגם המכשיר ותיאור קצר של מה שקרה. בדרך כלל אנחנו עונים בתוך כמה ימים.</p>
+      <h2>שאלות נפוצות</h2>
+      <div class="faq">
+      <h3>ההתקדמות שלי נעלמה אחרי התקנה מחדש.</h3>
+      <p>ההתקדמות, המטבעות והעזרים נשמרים במכשיר בלבד. הסרת המשחק מוחקת אותם, ואי אפשר לשחזר אותם.</p>
+      <h3>רכשתי את פטרון המקדש או את חבילת הפתיחה והם חסרים.</h3>
+      <p>פתחו את ההגדרות במשחק ובחרו "שחזור רכישות". ודאו שאתם מחוברים לחנות עם החשבון שביצע את הרכישה.</p>
+      <h3>שילמתי ולא קיבלתי את הרכישה.</h3>
+      <p>סגרו את המשחק לגמרי ופתחו אותו שוב כשיש חיבור לאינטרנט; רכישה שאושרה מתקבלת בהפעלה הבאה. אם היא עדיין לא מגיעה, כתבו לנו עם תאריך הרכישה.</p>
+      <h3>אין סרטון זמין.</h3>
+      <p>סרטונים מתוגמלים תלויים בחיבור ובזמינות באזור שלכם. נסו שוב מאוחר יותר. תמיד אפשר להמשיך במטבעות במקום.</p>
+      <h3>איך משנים את בחירת הפרסום?</h3>
+      <p>הגדרות ← בחירות פרטיות במשחק.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <p>© 2026 Yehonatan Luft</p>
+    <nav aria-label="Site · אתר">
+      <ul>
+        <li><a class="dual" href="index.html" data-page="index.html"><span data-l="en" lang="en">Home</span><span data-l="he" lang="he" dir="rtl">דף הבית</span></a></li>
+        <li><a class="dual" href="privacy.html" data-page="privacy.html"><span data-l="en" lang="en">Privacy Policy</span><span data-l="he" lang="he" dir="rtl">מדיניות פרטיות</span></a></li>
+        <li><a class="dual" href="support.html" data-page="support.html" aria-current="page"><span data-l="en" lang="en">Support</span><span data-l="he" lang="he" dir="rtl">תמיכה</span></a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

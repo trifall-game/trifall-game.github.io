@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-title-en="TRIFALL — 3D Tile Tower Puzzle" data-title-he="TRIFALL — פאזל מגדל תלת־ממדי">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRIFALL — 3D Tile Tower Puzzle · TRIFALL — פאזל מגדל תלת־ממדי</title>
+  <meta name="description" content="TRIFALL is a 3D puzzle: take cubes from the tower, match three and bring it down. TRIFALL הוא משחק פאזל תלת־ממדי: אספו קוביות, השלימו שלישיות ופרקו את המגדל.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0a1f">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+  /* Language switch: #en/#he in the URL, else the saved choice, else the browser language. */
+  (function () {
+    var d = document.documentElement, KEY = "trifall-lang", cur;
+    function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function save(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+    function fromHash() { var h = location.hash.slice(1); return h === "en" || h === "he" ? h : null; }
+    function fromBrowser() {
+      var n = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      return n.indexOf("he") === 0 || n.indexOf("iw") === 0 ? "he" : "en";
+    }
+    function apply(l) {
+      cur = l;
+      d.setAttribute("data-lang", l); d.lang = l; d.dir = l === "he" ? "rtl" : "ltr";
+      var t = d.getAttribute("data-title-" + l); if (t) document.title = t;
+      var i, a = document.querySelectorAll("[data-set-lang]");
+      for (i = 0; i < a.length; i++) a[i].setAttribute("aria-current", a[i].getAttribute("data-set-lang") === l ? "true" : "false");
+      a = document.querySelectorAll("a[data-page]");
+      for (i = 0; i < a.length; i++) a[i].setAttribute("href", a[i].getAttribute("data-page") + "#" + l);
+      a = document.querySelectorAll("img[data-alt-" + l + "]");
+      for (i = 0; i < a.length; i++) a[i].setAttribute("alt", a[i].getAttribute("data-alt-" + l));
+    }
+    d.className += " js";
+    apply(fromHash() || saved() || fromBrowser());
+    document.addEventListener("DOMContentLoaded", function () {
+      apply(cur);
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest ? e.target.closest("[data-set-lang]") : null;
+        if (!el) return;
+        e.preventDefault();
+        var l = el.getAttribute("data-set-lang");
+        save(l); apply(l);
+        if (history.replaceState) history.replaceState(null, "", "#" + l);
+      });
+    });
+    window.addEventListener("hashchange", function () { var h = fromHash(); if (h) apply(h); });
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link dual" href="#main"><span data-l="en" lang="en">Skip to content</span><span data-l="he" lang="he" dir="rtl">דילוג לתוכן</span></a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-page="index.html"><img src="assets/icon-128.png" width="40" height="40" alt=""><span>TRIFALL</span><span class="visually-hidden dual"> — <span data-l="en" lang="en">Home</span><span data-l="he" lang="he" dir="rtl">דף הבית</span></span></a>
+    <nav class="lang-switch" aria-label="Language · שפה">
+      <a href="#en" hreflang="en" lang="en" data-set-lang="en">English</a>
+      <a href="#he" hreflang="he" lang="he" data-set-lang="he">עברית</a>
+    </nav>
+  </header>
+  <main id="main" class="home">
+    <figure class="hero">
+      <img src="assets/feature-1024x500.jpg" width="1024" height="500" fetchpriority="high"
+           alt="TRIFALL: a tower of carved cubes on an ancient altar in a temple cavern"
+           data-alt-en="TRIFALL: a tower of carved cubes on an ancient altar in a temple cavern"
+           data-alt-he="TRIFALL: מגדל של קוביות מגולפות על מזבח עתיק במערת מקדש">
+    </figure>
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <section class="intro lang-block" id="en" lang="en" dir="ltr" data-l="en">
+      <h1>Trifall: 3D Tile Tower Puzzle</h1>
+      <p class="lede">Trifall is a 3D puzzle with one simple rule and a lot of depth: take a cube from the tower, collect three of a kind, and they vanish. Spin the tower on its ancient altar, plan a few moves ahead and set off chain reactions through seven worlds, from the Waterfall Temple to the Volcano Forge. Every cube is carved from a different material — gold, jade, ice, lava, obsidian, amethyst and more — under cinematic light.</p>
+      <p class="soon">Coming soon to the App Store and Google Play</p>
+      <ul class="actions">
+        <li><a class="btn primary" href="privacy.html" data-page="privacy.html">Privacy Policy</a></li>
+        <li><a class="btn" href="support.html" data-page="support.html">Support</a></li>
+      </ul>
+    </section>
+    <section class="intro lang-block" id="he" lang="he" dir="rtl" data-l="he">
+      <h1>Trifall: פאזל מגדל תלת־ממדי</h1>
+      <p class="lede">Trifall הוא משחק פאזל תלת־ממדי עם חוק אחד פשוט והרבה עומק: לוקחים קובייה מהמגדל, אוספים שלוש זהות, והן נעלמות. סובבו את המגדל על המזבח העתיק, תכננו כמה מהלכים קדימה ובנו תגובות שרשרת בשבעה עולמות — ממקדש המפלים ועד נפחיית הר הגעש. כל קובייה מגולפת מחומר אחר — זהב, ירקן, קרח, לבה, אובסידיאן, אמטיסט ועוד — בתאורה קולנועית.</p>
+      <p class="soon">בקרוב ב‑App Store וב‑Google Play</p>
+      <ul class="actions">
+        <li><a class="btn primary" href="privacy.html" data-page="privacy.html">מדיניות פרטיות</a></li>
+        <li><a class="btn" href="support.html" data-page="support.html">תמיכה</a></li>
+      </ul>
+    </section>
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <section aria-labelledby="shots-title">
+      <h2 class="gallery-title dual" id="shots-title"><span data-l="en" lang="en">Seven worlds</span><span data-l="he" lang="he" dir="rtl">שבעה עולמות</span></h2>
+      <ul class="shots">
+      <li><figure>
+        <img src="assets/02-temple.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A tower of carved cubes on the altar of the Waterfall Temple, with the seven-slot tray below" data-alt-en="A tower of carved cubes on the altar of the Waterfall Temple, with the seven-slot tray below" data-alt-he="מגדל של קוביות מגולפות על המזבח במקדש המפלים, ומתחתיו המגש בן שבעת המקומות">
+        <figcaption class="dual"><span data-l="en" lang="en">Waterfall Temple</span><span data-l="he" lang="he" dir="rtl">מקדש המפלים</span></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/03-jungle.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A level in the Jungle Ruins" data-alt-en="A level in the Jungle Ruins" data-alt-he="שלב בחורבות הג'ונגל">
+        <figcaption class="dual"><span data-l="en" lang="en">Jungle Ruins</span><span data-l="he" lang="he" dir="rtl">חורבות הג'ונגל</span></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/05-sun-idols.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Two cube towers on the altar of the Sun Sanctuary at sunset" data-alt-en="Two cube towers on the altar of the Sun Sanctuary at sunset" data-alt-he="שני מגדלי קוביות על המזבח במקדש השמש בשקיעה">
+        <figcaption class="dual"><span data-l="en" lang="en">Sun Sanctuary</span><span data-l="he" lang="he" dir="rtl">מקדש השמש</span></figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/07-volcano.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A level in the Volcano Forge" data-alt-en="A level in the Volcano Forge" data-alt-he="שלב בנפחיית הר הגעש">
+        <figcaption class="dual"><span data-l="en" lang="en">Volcano Forge</span><span data-l="he" lang="he" dir="rtl">נפחיית הר הגעש</span></figcaption>
+      </figure></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <p>© 2026 Yehonatan Luft</p>
+    <nav aria-label="Site · אתר">
+      <ul>
+        <li><a class="dual" href="index.html" data-page="index.html" aria-current="page"><span data-l="en" lang="en">Home</span><span data-l="he" lang="he" dir="rtl">דף הבית</span></a></li>
+        <li><a class="dual" href="privacy.html" data-page="privacy.html"><span data-l="en" lang="en">Privacy Policy</span><span data-l="he" lang="he" dir="rtl">מדיניות פרטיות</span></a></li>
+        <li><a class="dual" href="support.html" data-page="support.html"><span data-l="en" lang="en">Support</span><span data-l="he" lang="he" dir="rtl">תמיכה</span></a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
